@@ -36,12 +36,12 @@ body::before {
 .wrap {
   max-width: 520px;
   margin: 0 auto;
-  padding: var(--lx-space-7) var(--lx-space-4) var(--lx-space-8);
+  padding: var(--lx-space-6) var(--lx-space-4);
   animation: lx-fade-up var(--lx-motion-base) var(--lx-ease-out) both;
 }
-.head { margin-bottom: var(--lx-space-5); }
+.head { margin-bottom: var(--lx-space-4); }
 .eyebrow {
-  margin: 0 0 var(--lx-space-2);
+  margin: 0 0 var(--lx-space-1);
   color: var(--lx-brand);
   font-size: var(--lx-text-label-size);
   font-weight: var(--lx-text-label-weight);
@@ -55,7 +55,13 @@ body::before {
   line-height: var(--lx-text-display-lh);
   letter-spacing: var(--lx-text-display-tracking);
   color: var(--lx-heading);
-  margin: 0 0 var(--lx-space-2);
+  margin: 0 0 var(--lx-space-1);
+}
+.head .muted { margin: 0; }
+.subtitle-hint {
+  font-size: var(--lx-text-label-size);
+  font-weight: var(--lx-text-small-weight);
+  color: var(--lx-muted);
 }
 h2 {
   font-size: var(--lx-text-h2-size);
@@ -70,16 +76,22 @@ h2 {
 .stack { display: flex; flex-direction: column; gap: var(--lx-space-4); }
 .field { display: flex; flex-direction: column; gap: var(--lx-space-2); }
 .field-label {
-  font-size: var(--lx-text-label-size);
+  font-size: var(--lx-text-small-size);
   font-weight: var(--lx-text-label-weight);
   line-height: var(--lx-text-label-lh);
   letter-spacing: var(--lx-text-label-tracking);
   color: var(--lx-heading);
 }
+.label-hint {
+  font-size: var(--lx-text-label-size);
+  font-weight: var(--lx-text-small-weight);
+  letter-spacing: var(--lx-text-small-tracking);
+  color: var(--lx-muted);
+}
 input, button { font: inherit; }
 input {
   width: 100%;
-  min-height: var(--lx-space-8);
+  min-height: calc(var(--lx-control-height) + var(--lx-space-1));
   padding: var(--lx-space-2) var(--lx-space-3);
   border: 1px solid var(--lx-border-strong);
   border-radius: var(--lx-radius-sm);
@@ -88,8 +100,6 @@ input {
 }
 input:focus { outline: 2px solid var(--lx-brand); outline-offset: 2px; }
 .hint { color: var(--lx-muted); font-size: var(--lx-text-small-size); font-weight: var(--lx-text-small-weight); line-height: var(--lx-text-small-lh); letter-spacing: var(--lx-text-small-tracking); }
-.hint.warn { color: var(--lx-warn-text); }
-.hint.ok { color: var(--lx-ok-text); }
 .form-error {
   color: var(--lx-danger-text);
   background: var(--lx-danger-bg);
@@ -100,23 +110,11 @@ input:focus { outline: 2px solid var(--lx-brand); outline-offset: 2px; }
   font-size: var(--lx-text-small-size);
   line-height: var(--lx-text-small-lh);
 }
-.notice {
-  border-radius: var(--lx-radius-sm);
-  padding: var(--lx-space-2) var(--lx-space-3);
-  margin: 0;
-  background: var(--lx-sunken);
-  border: 1px solid var(--lx-line);
-  color: var(--lx-text);
-  font-size: var(--lx-text-small-size);
-  line-height: var(--lx-text-small-lh);
-}
-.notice.warn { background: var(--lx-warn-bg); color: var(--lx-warn-text); border-color: var(--lx-warn-border); }
-.notice.ok { background: var(--lx-ok-bg); color: var(--lx-ok-text); border-color: var(--lx-ok-border); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: var(--lx-space-8);
+  min-height: calc(var(--lx-control-height) + var(--lx-space-2));
   border: 1px solid var(--lx-border-strong); border-radius: var(--lx-radius-sm); padding: var(--lx-space-2) var(--lx-space-4);
-  background: var(--lx-card); color: var(--lx-text); cursor: pointer;
+  background: var(--lx-card); color: var(--lx-text); text-decoration: none; font: inherit; white-space: nowrap; cursor: pointer;
   transition:
     background-color var(--lx-motion-fast) var(--lx-ease-standard),
     border-color var(--lx-motion-fast) var(--lx-ease-standard),
@@ -130,7 +128,6 @@ input:focus { outline: 2px solid var(--lx-brand); outline-offset: 2px; }
 .btn.primary { background: var(--lx-brand); border-color: var(--lx-brand); color: var(--lx-brand-on); }
 .btn.primary:hover:not(:disabled) { background: var(--lx-brand-hover); border-color: var(--lx-brand-hover); }
 .btn.ghost { background: transparent; }
-.submit-row { display: flex; flex-direction: column; gap: var(--lx-space-3); }
 .btn.primary[aria-busy="true"]::before {
   content: '';
   flex: none;
@@ -181,7 +178,7 @@ code {
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 640px) {
-  .wrap { padding: var(--lx-space-6) var(--lx-space-4) var(--lx-space-7); }
+  .wrap { padding: var(--lx-space-5) var(--lx-space-4); }
   .card { padding: var(--lx-space-4); }
   .btn { width: 100%; }
   .server-row { flex-direction: column; gap: var(--lx-space-1); }
@@ -228,20 +225,6 @@ const registerScript = `
     return ''
   }
 
-  function updatePasswordHint(input, hint) {
-    var length = input.value.length
-    if (length >= 16) {
-      hint.textContent = '密码长度符合建议'
-      hint.className = 'hint ok'
-    } else if (length >= 8) {
-      hint.textContent = '密码强度较弱，建议使用 16 位以上随机密码'
-      hint.className = 'hint warn'
-    } else {
-      hint.textContent = '至少 8 位，建议 16 位以上随机密码'
-      hint.className = 'hint'
-    }
-  }
-
   function showFormError(message) {
     var node = $('form-error')
     node.textContent = message
@@ -262,21 +245,16 @@ const registerScript = `
 
   function render() {
     if (state.mode === 'closed') {
+      $('mode-hint').hidden = true
       show('closed-view')
       return
     }
     if (state.mode !== 'open' && state.mode !== 'approval') {
+      $('mode-hint').hidden = true
       show('closed-view')
       return
     }
-    var hint = $('mode-hint')
-    if (state.mode === 'approval') {
-      hint.textContent = '提交后需要管理员批准，批准后即可连接。'
-      hint.className = 'notice warn'
-    } else {
-      hint.textContent = '注册成功后可立即连接。'
-      hint.className = 'notice ok'
-    }
+    $('mode-hint').hidden = state.mode !== 'approval'
     clearFormError()
     show('form-view')
   }
@@ -290,6 +268,7 @@ const registerScript = `
       state.mode = data && data.registrationMode ? data.registrationMode : null
       render()
     } catch (err) {
+      $('mode-hint').hidden = true
       show('error-view')
     }
   }
@@ -364,18 +343,7 @@ const registerScript = `
     }
   })
 
-  var passwordInput = $('password')
-  passwordInput.addEventListener('input', function () {
-    updatePasswordHint(passwordInput, $('password-hint'))
-  })
-
   $('retry-btn').addEventListener('click', loadInfo)
-
-  $('again-btn').addEventListener('click', function () {
-    $('form-view').reset()
-    updatePasswordHint(passwordInput, $('password-hint'))
-    loadInfo()
-  })
 
   loadInfo()
 })()
@@ -400,7 +368,7 @@ ${registerStyles}
   <header class="head">
     <p class="eyebrow">LX Music · Sync Server</p>
     <h1>注册 LX Music 账号</h1>
-    <p class="muted">在当前服务器创建同步账号</p>
+    <p class="muted">在当前服务器创建同步账号<span class="subtitle-hint" id="mode-hint" hidden>（提交后需管理员批准，批准后即可连接）</span></p>
   </header>
 
   <section class="card">
@@ -419,26 +387,20 @@ ${registerStyles}
     </div>
 
     <form class="stack" id="form-view" hidden novalidate>
-      <p class="notice" id="mode-hint"></p>
       <label class="field">
-        <span class="field-label">用户名</span>
+        <span class="field-label">用户名<span class="label-hint">（3–32 位字母、数字、下划线或短横线）</span></span>
         <input id="name" type="text" autocomplete="username" maxlength="32" required>
-        <span class="hint">3–32 位字母、数字、下划线或短横线</span>
       </label>
       <label class="field">
-        <span class="field-label">密码（连接码）</span>
+        <span class="field-label">密码<span class="label-hint">（连接码，至少 8 位，建议 16 位以上随机密码）</span></span>
         <input id="password" type="password" autocomplete="new-password" required>
-        <span class="hint" id="password-hint">至少 8 位，建议 16 位以上随机密码</span>
       </label>
       <label class="field">
         <span class="field-label">确认密码</span>
         <input id="confirm" type="password" autocomplete="new-password" required>
       </label>
       <p class="form-error" id="form-error" hidden></p>
-      <div class="submit-row">
-        <button class="btn primary" id="submit" type="submit">注册</button>
-        <p class="hint">注册成功后，用这个用户名和密码（连接码）在 LX Music 客户端连接本服务器。</p>
-      </div>
+      <button class="btn primary" id="submit" type="submit">注册</button>
     </form>
 
     <div id="success-view" hidden>
@@ -456,7 +418,7 @@ ${registerStyles}
         <li>用你刚才设置的密码（连接码）完成连接。</li>
       </ol>
       <p class="hint">连接码就是你刚才设置的密码。</p>
-      <button class="btn ghost" id="again-btn" type="button">再注册一个</button>
+      <a class="btn ghost" href="/">返回主页</a>
     </div>
   </section>
 </main>
